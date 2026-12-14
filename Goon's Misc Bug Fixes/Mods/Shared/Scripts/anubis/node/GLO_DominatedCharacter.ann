@@ -73,15 +73,18 @@ function()
         end
     }
     --------------------------------------------------------------
--- Bug Fix: Applying a status at the exact wrong time
+-- Bug Fix: Applying a status at the exact wrong time from a different, or no entity, makes it shit the bed in an attack loop.
+-- For now it just safeguards against "GOON_ONCEPERACTION_CASTER_TECHNICAL", but a more universal fix is probably best.
 
     events.StatusApplied = function(e)
+        -- if charToFollow ~= helpers.GetSourceOfDominationStatus() then
         if e.Status.StatusID ~= "GOON_ONCEPERACTION_CASTER_TECHNICAL" and charToFollow ~= helpers.GetSourceOfDominationStatus() then
             Interrupt() -- Reevaluate if after applying a new status the source changed.
         end
     end
 
     events.StatusRemoved = function(e)
+        -- if charToFollow ~= helpers.GetSourceOfDominationStatus() then
         if e.Status.StatusID ~= "GOON_ONCEPERACTION_CASTER_TECHNICAL" and charToFollow ~= helpers.GetSourceOfDominationStatus() then
             Interrupt() -- Reevaluate if after removing a new status the source changed.
         end
