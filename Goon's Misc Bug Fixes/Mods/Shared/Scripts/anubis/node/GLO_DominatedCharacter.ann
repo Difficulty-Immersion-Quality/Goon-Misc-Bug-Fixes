@@ -13,7 +13,7 @@ function()
     --------------------------------------------------------------
 
     helpers.GetSourceOfDominationStatus = function()
-        local dominatedStatuses = GetActiveStatusesWithGroup(me, "SG_Dominated") 
+        local dominatedStatuses = GetActiveStatusesWithGroup(me, "SG_Dominated")
         local source
 
         if #dominatedStatuses > 0 then
@@ -48,7 +48,7 @@ function()
         OnLeave = function()
             -- Clear character to follow
             charToFollow = nil
-            if originalCharToFollow ~= nil then 
+            if originalCharToFollow ~= nil then
                 SetFollowCharacter(me.Character, originalCharToFollow.Character)
             end
         end,
@@ -73,15 +73,16 @@ function()
         end
     }
     --------------------------------------------------------------
+-- Bug Fix: Applying a status at the exact wrong time
 
     events.StatusApplied = function(e)
-        if charToFollow ~= helpers.GetSourceOfDominationStatus() then
+        if e.Status.StatusID ~= "GOON_ONCEPERACTION_CASTER_TECHNICAL" and charToFollow ~= helpers.GetSourceOfDominationStatus() then
             Interrupt() -- Reevaluate if after applying a new status the source changed.
         end
     end
 
     events.StatusRemoved = function(e)
-        if charToFollow ~= helpers.GetSourceOfDominationStatus() then
+        if e.Status.StatusID ~= "GOON_ONCEPERACTION_CASTER_TECHNICAL" and charToFollow ~= helpers.GetSourceOfDominationStatus() then
             Interrupt() -- Reevaluate if after removing a new status the source changed.
         end
     end
